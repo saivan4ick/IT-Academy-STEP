@@ -94,3 +94,27 @@ let tree = {
     this.toys.push(toyObj);
   },
 };
+toys.forEach((toy, index) => {
+  const toysGrid = document.querySelector(".toys-grid");
+  const toyBox = document.createElement("div");
+  const img = document.createElement("img");
+  img.src = toy.image;
+  img.classList.add("toy");
+  img.draggable = true;
+  img.dataset.index = index;
+  const countbox = document.createElement("div");
+  countbox.textContent = toy.count;
+  countbox.style.color = "white";
+  countbox.style.textAlign = "center";
+  countbox.style.fontSize = "14px";
+  toyBox.appendChild(img);
+  toyBox.appendChild(countbox);
+  toysGrid.appendChild(toyBox);
+  img.addEventListener("dragstart", (e) => {
+    if (toy.count === 0) {
+      e.preventDefault();
+      return;
+    }
+    e.dataTransfer.setData("toy", index);
+  });
+});
