@@ -94,6 +94,29 @@ let tree = {
     this.toys.push(toyObj);
   },
 };
+
+let placedCounter = 0;
+
+let currentTree = {
+  type: "",
+  garland: "",
+  toys: [],
+  setTree(newType) {
+    this.type = newType;
+  },
+  setGarland(newGarland) {
+    this.garland = newGarland;
+  },
+  addToy(toyObj) {
+    this.toys.push(toyObj);
+  },
+  showInfo() {
+    console.log("Ёлка:", this.type);
+    console.log("Гирлянда:", this.garland);
+    console.log("Игрушки:", this.toys);
+  },
+};
+
 toys.forEach((toy, index) => {
   const toysGrid = document.querySelector(".toys-grid");
   const toyBox = document.createElement("div");
@@ -117,4 +140,80 @@ toys.forEach((toy, index) => {
     }
     e.dataTransfer.setData("toy", index);
   });
+});
+
+const snowflakeBtn = document.getElementById("snowflake-btn");
+let snowing = false;
+let snowinterval = null;
+function createSnowflakes() {
+  const snowflake = document.createElement("div");
+  snowflake.classList.add("snowflake");
+  snowflake.textContent = "❄️";
+  snowflake.style.left = math.random() * 100 + "%";
+  snowflake.style.fontSize = 16 + math.random() * 20 + "px";
+  snowflake.style.animationDelay = math.random() * 3 + "s";
+  treearea.appendChild(snowflake);
+  setTimeout(() => {
+    snowflake.remove();
+  }, 11000);
+}
+
+snowflakebtn.addEventListener("click", () => {
+  if (!snowing) {
+    snowing = true;
+    snowflakeBtn.classList.add("snow-on");
+    snowinterval = setinterval(() => {
+      for (let i = 0; i < 6; i++) createSnowflakes();
+    }, 700);
+  } else {
+    snowing = false;
+    snowflakeBtn.classList.remove("snow-on");
+    if (snowinterval) {
+      clearInterval(snowinterval);
+      snowinterval = null;
+    }
+    const flakes = treearea.querySelectorAll(".snowflake");
+    flakes.forEach((f) => f.remove());
+  }
+});
+
+const speakerBtn = document.getElementById("speaker-btn");
+const audio = document.getElementById("xmas-audio");
+let musicon = false;
+speakerBtn,
+  addEventListener("click", () => {
+    if (!musicon) {
+      audio.play();
+      musicon = true;
+      speakerBtn.classList.add("sound-on");
+    } else {
+      audio.pause();
+      musicon = false;
+      speakerBtn.classList.remove("sound-on");
+    }
+  });
+
+const treearea = documnet.querySelector(".tree-area");
+treearea.addEventListener("dragover", (e) => e.preventDefault());
+treearea.addEventListener("drop", (e) => {
+  e.preventDefault();
+  const rect = treearea.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  if (e.dataTransfer.getdata("toy") !== "") {
+    const toyindex = e.dataTransfer.getdata("toy");
+    const toy = toys[toyindex];
+    if (toy.count > 0) {
+      toy.count--;
+      const xPos = x - 40;
+      const yPos = y - 40;
+      placedCounter++;
+      const placeID = placedCounter;
+      const img = document.createElement("img");
+      img.src = toy.image;
+      img.classList.add("toy-on-tree");
+      img.style.left = xPos + "px";
+      img.style.top = yPos + "px";
+    }
+  }
 });
