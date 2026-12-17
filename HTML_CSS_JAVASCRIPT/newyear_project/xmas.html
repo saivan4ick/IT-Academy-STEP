@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Neucha&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/style.css" />
+    <title>Cristmas Tree</title>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="left-panel">
+        <div class="actions-wrapper">
+          <img
+            src="./images/snowflake.png"
+            class="small-snowflake"
+            id="snowflake-btn"
+          />
+        </div>
+        <h2>Выберите ёлку</h2>
+        <div class="tree-grid"></div>
+
+        <h2>Выберите фон</h2>
+        <div class="bg-grid"></div>
+
+        <h2>Гирлянда</h2>
+        <div class="garland-grid"></div>
+
+        <div class="buttons">
+          <a class="button">Сохранить</a>
+          <a class="button">Сбросить настройки</a>
+        </div>
+      </aside>
+      <main class="tree-area">
+        <img src="./images/blue_tree.png" class="main-tree" />
+      </main>
+      <aside class="right-panel">
+        <h2>Игрушки</h2>
+        <div class="toys-grid"></div>
+      </aside>
+    </div>
+
+    <footer class="footer">
+      <p class="footer-name">saivan</p>
+      <p class="footer-copyright">© Copyright 2026</p>
+    </footer>
+
+    <audio id="xmas-audio" loop>
+      <source src="./audio/jingle-bells.mp3" type="audio/mpeg" />
+    </audio>
+    <script src="./script.js"></script>
+  </body>
+</html>

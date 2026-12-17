@@ -51,6 +51,7 @@ let toys = [
     image: "./images/purple_toy.webp",
   },
 ];
+
 let garlands = [
   {
     id: 1,
@@ -81,6 +82,7 @@ let garlands = [
     image: "./images/yellow_garlands.png",
   },
 ];
+
 let tree = {
   type: "",
   toys: [],
@@ -194,12 +196,14 @@ speakerBtn,
   });
 
 const treearea = documnet.querySelector(".tree-area");
+
 treearea.addEventListener("dragover", (e) => e.preventDefault());
 treearea.addEventListener("drop", (e) => {
   e.preventDefault();
   const rect = treearea.getBoundingClientRect();
   const x = e.clientX - rect.left;
   const y = e.clientY - rect.top;
+
   if (e.dataTransfer.getdata("toy") !== "") {
     const toyindex = e.dataTransfer.getdata("toy");
     const toy = toys[toyindex];
@@ -214,6 +218,32 @@ treearea.addEventListener("drop", (e) => {
       img.classList.add("toy-on-tree");
       img.style.left = xPos + "px";
       img.style.top = yPos + "px";
+      img.dataset.placeID = placeID;
+      treearea.appendChild(img);
+      currentTree.addToy({
+        id: toy.id,
+        placeID: placeID,
+        x: xPos,
+        y: yPos,
+        image: toy.image,
+      });
+
+      console.log("currentTree.toys:", currentTree.toys);
+
+      toysGrid.children[toyindex].children[1].textContent = toy.count;
+
+      img.addEventListener("click", () => {
+        console.log("Клик по игрушке", img.dataset.placeID);
+
+        img.remove();
+
+        toy.count++;
+        toysGrid.children[toyindex].children[1].textContent = toy.count;
+
+        currentTree.toys = currentTree.toys.filter(
+          (t) => t.placeID != img.dataset.placeID // удалить игрушку
+        );
+      });
     }
   }
 });
