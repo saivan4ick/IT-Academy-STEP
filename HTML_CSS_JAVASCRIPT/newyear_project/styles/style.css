@@ -210,6 +210,9 @@ h1, p {
 
   .toy-on-tree {
     position: absolute;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
     cursor: pointer;
     pointer-events: auto;  
     z-index: 5;            

@@ -30,6 +30,7 @@ let toys = [
     year: "2000",
     description: "красная игрушка",
     shape: "ball",
+    count: 3,
     image: "./images/red_toy.png",
   },
   {
@@ -39,6 +40,7 @@ let toys = [
     year: "1990",
     description: "зеленая игрушка",
     shape: "ball",
+    count: 3,
     image: "./images/green_toy.png",
   },
   {
@@ -48,6 +50,7 @@ let toys = [
     year: "2010",
     description: "фиолетовая игрушка",
     shape: "ball",
+    count: 3,
     image: "./images/purple_toy.webp",
   },
 ];
@@ -121,6 +124,7 @@ let currentTree = {
 
 toys.forEach((toy, index) => {
   const toysGrid = document.querySelector(".toys-grid");
+  if (!toysGrid) return;
   const toyBox = document.createElement("div");
   const img = document.createElement("img");
   img.src = toy.image;
@@ -147,24 +151,25 @@ toys.forEach((toy, index) => {
 const snowflakeBtn = document.getElementById("snowflake-btn");
 let snowing = false;
 let snowinterval = null;
+const treeArea = document.querySelector(".tree-area");
 function createSnowflakes() {
   const snowflake = document.createElement("div");
   snowflake.classList.add("snowflake");
   snowflake.textContent = "❄️";
-  snowflake.style.left = math.random() * 100 + "%";
-  snowflake.style.fontSize = 16 + math.random() * 20 + "px";
-  snowflake.style.animationDelay = math.random() * 3 + "s";
-  treearea.appendChild(snowflake);
+  snowflake.style.left = Math.random() * 100 + "%";
+  snowflake.style.fontSize = 16 + Math.random() * 20 + "px";
+  snowflake.style.animationDelay = Math.random() * 3 + "s";
+  treeArea.appendChild(snowflake);
   setTimeout(() => {
     snowflake.remove();
   }, 11000);
 }
 
-snowflakebtn.addEventListener("click", () => {
+snowflakeBtn?.addEventListener("click", () => {
   if (!snowing) {
     snowing = true;
     snowflakeBtn.classList.add("snow-on");
-    snowinterval = setinterval(() => {
+    snowinterval = setInterval(() => {
       for (let i = 0; i < 6; i++) createSnowflakes();
     }, 700);
   } else {
@@ -174,43 +179,41 @@ snowflakebtn.addEventListener("click", () => {
       clearInterval(snowinterval);
       snowinterval = null;
     }
-    const flakes = treearea.querySelectorAll(".snowflake");
+    const flakes = treeArea.querySelectorAll(".snowflake");
     flakes.forEach((f) => f.remove());
   }
 });
 
 const speakerBtn = document.getElementById("speaker-btn");
 const audio = document.getElementById("xmas-audio");
-let musicon = false;
-speakerBtn,
-  addEventListener("click", () => {
-    if (!musicon) {
-      audio.play();
-      musicon = true;
+let musicOn = false;
+speakerBtn?.addEventListener("click", () => {
+    if (!musicOn) {
+      audio?.play();
+      musicOn = true;
       speakerBtn.classList.add("sound-on");
     } else {
-      audio.pause();
-      musicon = false;
+      audio?.pause();
+      musicOn = false;
       speakerBtn.classList.remove("sound-on");
     }
   });
 
-const treearea = documnet.querySelector(".tree-area");
-
-treearea.addEventListener("dragover", (e) => e.preventDefault());
-treearea.addEventListener("drop", (e) => {
+treeArea?.addEventListener("dragover", (e) => e.preventDefault());
+treeArea?.addEventListener("drop", (e) => {
   e.preventDefault();
-  const rect = treearea.getBoundingClientRect();
+  const rect = treeArea.getBoundingClientRect();
   const x = e.clientX - rect.left;
   const y = e.clientY - rect.top;
 
-  if (e.dataTransfer.getdata("toy") !== "") {
-    const toyindex = e.dataTransfer.getdata("toy");
+  const toyIndex = e.dataTransfer.getData("toy");
+  if (toyIndex !== "") {
+    const toyindex = Number(toyIndex);
     const toy = toys[toyindex];
     if (toy.count > 0) {
       toy.count--;
-      const xPos = x - 40;
-      const yPos = y - 40;
+      const xPos = x - 24;
+      const yPos = y - 24;
       placedCounter++;
       const placeID = placedCounter;
       const img = document.createElement("img");
@@ -219,7 +222,7 @@ treearea.addEventListener("drop", (e) => {
       img.style.left = xPos + "px";
       img.style.top = yPos + "px";
       img.dataset.placeID = placeID;
-      treearea.appendChild(img);
+      treeArea.appendChild(img);
       currentTree.addToy({
         id: toy.id,
         placeID: placeID,
@@ -230,6 +233,7 @@ treearea.addEventListener("drop", (e) => {
 
       console.log("currentTree.toys:", currentTree.toys);
 
+      const toysGrid = document.querySelector(".toys-grid");
       toysGrid.children[toyindex].children[1].textContent = toy.count;
 
       img.addEventListener("click", () => {
@@ -241,7 +245,7 @@ treearea.addEventListener("drop", (e) => {
         toysGrid.children[toyindex].children[1].textContent = toy.count;
 
         currentTree.toys = currentTree.toys.filter(
-          (t) => t.placeID != img.dataset.placeID // удалить игрушку
+          (t) => t.placeID != img.dataset.placeID, // удалить игрушку
         );
       });
     }
